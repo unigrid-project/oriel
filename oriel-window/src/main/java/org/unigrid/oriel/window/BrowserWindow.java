@@ -142,9 +142,14 @@ public class BrowserWindow {
 			public void stateHasChanged(final CefApp.CefAppState state) {
 				LOG.info("The browser engine is {}", state);
 
-				if (state == CefApp.CefAppState.TERMINATED) {
-					System.exit(0);
+				if (state == CefApp.CefAppState.INITIALIZATION_FAILED) {
+					LOG.error("The browser engine could not start, so there is no window."
+						+ " Is the application already running? Its data is in {}",
+						location.data()
+					);
 				}
+
+				EngineExit.of(state).ifPresent(System::exit);
 			}
 		});
 
