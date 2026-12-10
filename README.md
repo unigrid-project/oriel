@@ -44,7 +44,7 @@ Releases are made from tags, and an application fetches them through [JitPack](h
 <dependency>
 	<groupId>com.github.unigrid-project.oriel</groupId>
 	<artifactId>oriel-window</artifactId>
-	<version>0.0.2</version>
+	<version>0.0.3</version>
 </dependency>
 ```
 
